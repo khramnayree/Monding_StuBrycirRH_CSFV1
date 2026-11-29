@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- JavaScript replaces this with "[Nickname] — Portfolio" after the JSON loads -->
+  <title>Portfolio</title>
+  <meta name="description" content="Personal portfolio built with HTML, CSS, JavaScript and JSON.">
+  <!-- Empty tab icon: stops a 404 error for a missing favicon.ico -->
+  <link rel="icon" href="data:,">
+
+  <!-- Google Fonts: display, serif, mono, Japanese serif, Japanese brush, handwriting -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Yuji+Syuku&family=Rock+Salt&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- "is-loading" hides the content until the JSON arrives. JavaScript removes it. -->
+<body class="is-loading">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+
+    <!-- Mobile menu button (shown on small screens only) -->
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="menu-lines" aria-hidden="true"></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#work">Work</a></li>
+        <li><a class="nav-link" href="#record">Education</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Theme button: CSS shows the sun in dark mode and the moon in light mode -->
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to light mode">
+      <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 15A9 9 0 019 4a8 8 0 1011 11z"/></svg>
+    </button>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main id="main" tabindex="-1">
+    <!-- Loading / error message -->
+    <p class="status" id="status" role="status">Loading portfolio…</p>
+    <noscript><p class="status">This portfolio needs JavaScript to load its content.</p></noscript>
+
+    <div class="content">
+
+      <!-- ===================== HOME ===================== -->
+      <section class="hero" id="home" aria-labelledby="hero-name">
+        <div class="hero-text">
+          <p class="kicker"><span aria-hidden="true"></span>PORTFOLIO<span aria-hidden="true"></span></p>
+          <p class="fine-print" data-field="tagline"></p>
+          <p class="jp-line" lang="ja" aria-hidden="true">ポートフォリオ ・ 二〇二六</p>
+          <h1 class="hero-name" id="hero-name" data-field="nickname"></h1>
+          <p class="hero-role">
+            <span data-field="role"></span>
+            <span class="red-x" aria-hidden="true">✕</span>
+            <span data-field="school"></span>
+          </p>
+          <p class="hero-motto">“<span data-field="motto"></span>”</p>
+          <!-- Call-to-action: text and link come from personalInfo.cta -->
+          <a class="btn btn-red" id="hero-cta" href="#work"><span id="hero-cta-text"></span> <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="hero-visual">
+          <!-- Red sun with crosshair lines and the red line that reaches back to the name -->
+          <div class="sun" aria-hidden="true">
+            <span class="cross cross-h"></span>
+            <span class="cross cross-v"></span>
+            <span class="sun-ring"></span>
+            <span class="sun-line"></span>
+          </div>
+          <!-- Portrait sticker: JavaScript puts the <img> inside -->
+          <div class="photo sticker" data-image="portrait" data-placeholder="portrait"></div>
+          <span class="hero-kanji" lang="ja" aria-hidden="true">作品集</span>
+          <span class="hero-vert" lang="ja" aria-hidden="true">夢の中で、もう一度。</span>
+        </div>
+
+        <p class="hero-outline" lang="ja" aria-hidden="true">ポートフォリオ</p>
+        <p class="scroll-hint" aria-hidden="true">SCROLL ↓</p>
+      </section>
+
+      <!-- ===================== ABOUT ===================== -->
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <!-- Left: polaroid collage (decorative parts are aria-hidden) -->
+        <div class="collage">
+          <p class="scrawl" aria-hidden="true">subject file</p>
+          <p class="xx" aria-hidden="true">✕ ✕</p>
+          <svg class="badge" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs><path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+            <!-- JavaScript writes the words from personalInfo.badgeWords -->
+            <text class="badge-text"><textPath href="#ring" id="badge-text"></textPath></text>
+            <circle cx="100" cy="100" r="24" class="badge-mark"/>
+            <path d="M84 116l32-32" class="badge-mark"/>
+          </svg>
+          <div class="polaroid">
+            <div class="photo polaroid-photo" data-image="profile" data-placeholder="profile photo"></div>
+            <p class="polaroid-id" data-field="idNumber"></p>
+            <p class="polaroid-jp" lang="ja" aria-hidden="true">学生</p>
+          </div>
+          <svg class="scribble" viewBox="0 0 160 260" aria-hidden="true" focusable="false">
+            <path d="M40 10c40 40-30 70 10 110s70-40 60 20-90 60-70 100 90 10 100-30"/>
+          </svg>
+          <span class="burst" aria-hidden="true"></span>
+        </div>
+
+        <!-- Right: text -->
+        <div class="about-text">
+          <span class="vert-jp" lang="ja" aria-hidden="true">自己紹介</span>
+          <h2 class="about-title" id="about-title">PROFILE<span class="dot">.</span></h2>
+          <p class="about-lead"><span data-field="fullName"></span> — <span data-field="role"></span>, based in <span data-field="location"></span>.</p>
+          <p class="step step-1"><span class="lead-in">Intro —</span> <span data-field="introduction"></span></p>
+          <p class="step step-2"><span class="lead-in">Background —</span> <span data-field="background"></span></p>
+          <div class="step step-3">
+            <p class="lead-in">Goals —</p>
+            <!-- JavaScript creates one <li> per goal -->
+            <ul class="goals" id="goals-list"></ul>
+          </div>
+          <h3 class="sr-only">Interests</h3>
+          <!-- JavaScript creates one chip per interest -->
+          <ul class="chips" id="interests-list"></ul>
+        </div>
+      </section>
+
+      <!-- ===================== SKILLS ===================== -->
+      <section class="section skills" id="skills" aria-labelledby="skills-title">
+        <span class="skills-kanji" lang="ja" aria-hidden="true">技</span>
+        <h2 class="skills-title" id="skills-title">SKILLS</h2>
+        <div class="skills-body">
+          <div class="skills-head">
+            <p class="jp-label" lang="ja" aria-hidden="true">技能 ・ スキル</p>
+            <p class="skills-note" id="skills-note"></p>
+          </div>
+          <!-- JavaScript creates one column per skill category -->
+          <div class="skills-grid" id="skills-list"></div>
+        </div>
+      </section>
+
+      <!-- ===================== WORK ===================== -->
+      <section class="section work" id="work" aria-labelledby="work-title">
+        <p class="work-ghost" aria-hidden="true">WORKS</p>
+        <h2 class="work-title" id="work-title">selected works</h2>
+        <span class="work-kanji" lang="ja" aria-hidden="true">作品</span>
+        <!-- JavaScript creates one <article> per project -->
+        <div class="works-grid" id="projects-list"></div>
+      </section>
+
+      <!-- ===================== EDUCATION ===================== -->
+      <section class="section education" id="record" aria-labelledby="record-title">
+        <div class="record-head">
+          <h2 class="record-title" id="record-title">EDUCATION</h2>
+          <div>
+            <p class="jp-label" lang="ja" aria-hidden="true">学歴</p>
+            <p class="record-sub">then, and now</p>
+          </div>
+        </div>
+        <!-- JavaScript creates one <article> per education record -->
+        <div class="record-list" id="education-list"></div>
+      </section>
+
+      <!-- ===================== CONTACT ===================== -->
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <span class="contact-sun" aria-hidden="true"></span>
+        <div class="contact-text">
+          <p class="jp-label" lang="ja">連絡先 ・ CONTACT</p>
+          <h2 class="contact-title" id="contact-title">INQUIRIES<span class="dot">.</span></h2>
+          <p class="contact-message" id="contact-message"></p>
+        </div>
+        <div class="contact-panel">
+          <ul class="contact-rows" id="contact-list">
+            <!-- First row: email (filled by JavaScript). Social rows are added after it. -->
+            <li><a class="contact-row" id="email-link" href="#contact"><span class="row-label">EMAIL</span><span id="contact-email"></span> <span aria-hidden="true">→</span></a></li>
+          </ul>
+          <div class="contact-actions">
+            <a class="btn btn-red" id="mail-cta" href="#contact">SEND A MESSAGE <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p><span data-field="fullName"></span></p>
+    <p>© <span id="year"></span> · All rights reserved <span class="red-x small" aria-hidden="true">✕</span></p>
+    <a class="pill" id="back-to-top-link" href="#home">back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <!-- Floating back-to-top button (appears after you scroll past Home) -->
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

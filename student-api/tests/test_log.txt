@@ -1,0 +1,122 @@
+
+### 1. GET all (empty table)
+{"data":[],"meta":{"total":0,"limit":50,"offset":0}}
+[HTTP 200]
+
+### 2. POST valid student
+{"message":"Student created","data":{"first_name":"Alyssa","middle_initial":"M","last_name":"Reyes","program":"BSIT","year_level":1,"id":1}}
+[HTTP 201]
+
+### 3. POST second student
+{"message":"Student created","data":{"first_name":"Brian","middle_initial":null,"last_name":"Santos","program":"BSCS","year_level":3,"id":2}}
+[HTTP 201]
+
+### 4. GET one (id=1)
+{"data":{"id":1,"first_name":"Alyssa","middle_initial":"M","last_name":"Reyes","program":"BSIT","year_level":1}}
+[HTTP 200]
+
+### 5. GET missing id=999
+{"error":"Student not found"}
+[HTTP 404]
+
+### 6. GET bad id=abc
+{"error":"id must be a positive integer"}
+[HTTP 400]
+
+### 7. POST empty first_name
+{"error":"Validation failed","details":{"first_name":"Required; maximum 80 characters."}}
+[HTTP 422]
+
+### 8. POST program=BSBA, year_level=5
+{"error":"Validation failed","details":{"program":"Must be BSIT, BSIS, or BSCS.","year_level":"Must be an integer from 1 to 4."}}
+[HTTP 422]
+
+### 9. POST malformed JSON
+{"error":"Request body must be a valid JSON object"}
+[HTTP 400]
+
+### 10. PUT update id=1
+{"message":"Student updated","data":{"first_name":"Alyssa","middle_initial":"M","last_name":"Reyes","program":"BSCS","year_level":2,"id":1}}
+[HTTP 200]
+
+### 11. PUT missing id=999
+{"error":"Student not found"}
+[HTTP 404]
+
+### 12. PUT without id
+{"error":"Provide id, e.g. ?id=3"}
+[HTTP 400]
+
+### 13. Filter ?program=BSCS
+{"data":[{"id":1,"first_name":"Alyssa","middle_initial":"M","last_name":"Reyes","program":"BSCS","year_level":2},{"id":2,"first_name":"Brian","middle_initial":null,"last_name":"Santos","program":"BSCS","year_level":3}],"meta":{"total":2,"limit":50,"offset":0}}
+[HTTP 200]
+
+### 14. Search ?search=san
+{"data":[{"id":2,"first_name":"Brian","middle_initial":null,"last_name":"Santos","program":"BSCS","year_level":3}],"meta":{"total":1,"limit":50,"offset":0}}
+[HTTP 200]
+
+### 15. Search with LIKE wildcard ?search=%25 (escaped, matches nothing)
+{"data":[],"meta":{"total":0,"limit":50,"offset":0}}
+[HTTP 200]
+
+### 16. Pagination ?limit=1&offset=1
+{"data":[{"id":2,"first_name":"Brian","middle_initial":null,"last_name":"Santos","program":"BSCS","year_level":3}],"meta":{"total":2,"limit":1,"offset":1}}
+[HTTP 200]
+
+### 17. Invalid limit=0
+{"error":"limit must be 1-100 and offset must be 0 or greater"}
+[HTTP 400]
+
+### 18. Invalid program filter
+{"error":"Validation failed","details":{"program":"Must be BSIT, BSIS, or BSCS."}}
+[HTTP 422]
+
+### 19. SQL-injection attempt in search
+{"data":[],"meta":{"total":0,"limit":50,"offset":0}}
+[HTTP 200]
+
+### 20. DELETE id=1
+{"message":"Student deleted","id":1}
+[HTTP 200]
+
+### 21. DELETE id=1 again
+{"error":"Student not found"}
+[HTTP 404]
+
+### 22. DELETE without id
+{"error":"Provide id, e.g. ?id=3"}
+[HTTP 400]
+
+### 23. PATCH (unsupported)
+HTTP/1.1 405 Method Not Allowed
+Host: 127.0.0.1:8099
+Date: Thu, 19 Nov 2026 11:36:27 GMT
+Connection: close
+X-Powered-By: PHP/8.3.6
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+Access-Control-Allow-Headers: Content-Type, Authorization
+Allow: GET, POST, PUT, DELETE, OPTIONS
+
+{"error":"Method not allowed"}
+[HTTP 405]
+
+### 24. OPTIONS preflight
+HTTP/1.1 204 No Content
+Host: 127.0.0.1:8099
+Date: Thu, 19 Nov 2026 11:36:27 GMT
+Connection: close
+X-Powered-By: PHP/8.3.6
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+Access-Control-Allow-Headers: Content-Type, Authorization
+
+
+[HTTP 204]
+
+### 25. GET all (final state)
+{"data":[{"id":2,"first_name":"Brian","middle_initial":null,"last_name":"Santos","program":"BSCS","year_level":3}],"meta":{"total":1,"limit":50,"offset":0}}
+[HTTP 200]
+Terminated

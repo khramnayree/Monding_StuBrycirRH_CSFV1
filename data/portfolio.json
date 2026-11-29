@@ -1,0 +1,164 @@
+{
+  "personalInfo": {
+    "fullName": "Stu Brycir RH Monding",
+    "nickname": "Bryce",
+    "role": "BSIT Student",
+    "school": "Caraga State University",
+    "location": "Buenavista, Agusan del Norte, Philippines",
+    "idNumber": "241-00318",
+    "tagline": "Think ahead. Adapt along the way.",
+    "motto": "Just go with the flow.",
+    "badgeWords": [
+      "STUDENT",
+      "DEVELOPER",
+      "STRATEGIST"
+    ],
+    "cta": {
+      "text": "View My Projects",
+      "link": "#work"
+    },
+    "introduction": "I'm a third-year BSIT student with a practical mindset and a laid-back approach to life. I prefer to keep things simple, think things through, and take opportunities as they come. I believe in adapting to situations, learning from experience, and finding practical ways to get things done.",
+    "background": "My journey in Information Technology has given me opportunities to explore programming, databases, and web development. I enjoy approaching challenges logically, figuring out how things work, and finding solutions along the way. I'm not someone who needs every step planned out. I prefer to learn through experience, adapt when necessary, and let things unfold.",
+    "interests": [
+      "Chess",
+      "Clash of Clans",
+      "Reading manga"
+    ],
+    "goals": [
+      {
+        "text": "Continue improving my programming and technical skills",
+        "done": false
+      },
+      {
+        "text": "Gain more hands-on experience through IT projects",
+        "done": false
+      },
+      {
+        "text": "Develop better problem-solving and critical-thinking skills",
+        "done": false
+      }
+    ],
+    "images": {
+      "portrait": {
+        "src": "images/portrait2.jpg",
+        "alt": "Stu Brycir RH riding a light blue Yamaha Aerox scooter, wearing a full-face helmet"
+      },
+      "profile": {
+        "src": "images/profile.jpg",
+        "alt": "Portrait of Stu Brycir RH Monding wearing a grey beanie and a black hoodie"
+      }
+    }
+  },
+  "skillsNote": "I prefer learning through hands-on experience and figuring things out as I go. My focus is on strengthening my technical knowledge, improving my problem-solving abilities, and becoming more adaptable when working on different tasks.",
+  "skills": [
+    {
+      "category": "Web Development",
+      "items": [
+        {
+          "name": "HTML5",
+          "level": 78
+        },
+        {
+          "name": "CSS3",
+          "level": 56
+        },
+        {
+          "name": "JavaScript",
+          "level": 35
+        }
+      ]
+    },
+    {
+      "category": "Programming & Databases",
+      "items": [
+        {
+          "name": "Java",
+          "level": 60
+        },
+        {
+          "name": "Python",
+          "level": 25
+        },
+        {
+          "name": "MySQL",
+          "level": 75
+        }
+      ]
+    },
+    {
+      "category": "Soft Skills",
+      "items": [
+        {
+          "name": "Problem Solving",
+          "level": 97
+        },
+        {
+          "name": "Critical Thinking",
+          "level": 90
+        },
+        {
+          "name": "Adaptability",
+          "level": 90
+        }
+      ]
+    }
+  ],
+    "projects": [
+    {
+      "title": "PALDO — Digital Banking Backend",
+      "description": "Designed the backend for PALDO, a digital banking system: a normalized PostgreSQL database (15 tables, 3NF), a RESTful NestJS API for accounts, transfers, bills and savings goals, and JWT login with customer and admin roles.",
+      "image": "images/project1.png",
+      "imageAlt": "Six phone screens of the PALDO banking app in dark mode: dashboard, transaction history, send money, bills, profile settings and login.",
+      "technologies": ["NestJS", "PostgreSQL", "TypeORM", "JWT"],
+      "link": "[link]"
+    },
+    {
+      "title": "WGR — Where Gamers Rise",
+      "description": "A landing page for a gaming community, designed in Figma and built with HTML, CSS and Bootstrap: an illustrated hero, sign-up and login buttons, platform and social links, and cards for esports and connecting with gamers worldwide.",
+      "image": "images/project2.png",
+      "imageAlt": "Purple WGR gaming website with an illustrated gamer at her desk, the headline Where Gamers Rise, and two feature cards below.",
+      "technologies": ["HTML", "CSS", "Bootstrap", "Figma"],
+      "link": "[link]"
+    },
+    {
+      "title": "Nuxt Personal Profile",
+      "description": "A two-page personal profile website built with Nuxt: a homepage with a welcome message and introduction, and a profile page with personal info, education, skills and hobbies, linked by a navigation menu.",
+      "image": "images/project3.png",
+      "imageAlt": "Homepage of a Nuxt personal profile website showing a profile photo, name, welcome message and navigation menu.",
+      "technologies": ["Nuxt", "Vue", "Tailwind CSS"],
+      "link": "[GitHub repo link]"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Buenavista National High School",
+      "program": "Electrical Installation and Maintenance (EIM)",
+      "startYear": "2017",
+      "endYear": "2023",
+      "description": "Studied Electrical Installation and Maintenance."
+    },
+    {
+      "institution": "Caraga State University",
+      "program": "Bachelor of Science in Information Technology",
+      "startYear": "2024",
+      "endYear": "Present",
+      "description": "Third-year student developing knowledge in programming, databases, and web development."
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": "GitHub",
+      "handle": "khramnayree",
+      "url": "https://github.com/khramnayree"
+    },
+    {
+      "label": "Facebook",
+      "handle": "Stu Brycir RH",
+      "url": "https://www.facebook.com/brayss00"
+    }
+  ],
+  "contact": {
+    "message": "Open to new opportunities, projects and collaborations. Feel free to reach out.",
+    "email": "khramnayree@gmail.com"
+  }
+}

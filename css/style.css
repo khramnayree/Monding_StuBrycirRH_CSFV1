@@ -1,0 +1,1294 @@
+/* =====================================================================
+   Portfolio – style.css
+   Look: black / off-white / blood red, big condensed type, a red sun with
+   crosshair lines, Japanese accents, sticker-and-polaroid collage.
+
+   1. Colour tokens (dark default + light)     8.  Skills
+   2. Base                                     9.  Work
+   3. Shared parts                             10. Education
+   4. Header + mobile menu                     11. Contact
+   5. Loading / error                          12. Footer + back to top
+   6. Home                                     13. Tablet (max 1099px)
+   7. About                                    14. Phone (max 640px)
+                                               15. Reduced motion
+   ===================================================================== */
+
+
+/* ============ 1. COLOUR TOKENS ============ */
+
+/* Every colour is a variable. Light mode only changes the variables. */
+:root {
+  --bg: #0b0b0b;             /* page */
+  --fg: #f2f0ea;             /* text, lines */
+  --fg-rgb: 242, 240, 234;   /* same colour, for see-through versions */
+  --bg-rgb: 11, 11, 11;
+  --ph: #222222;             /* empty photo boxes */
+  --accent: #d4111b;         /* red fills: sun, buttons, bars */
+  --accent-text: #ff4d55;    /* red TEXT (lighter, so it is readable on black) */
+  --on-accent: #ffffff;      /* text on red */
+
+  --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+  --font-jp: "Noto Serif JP", "Yu Mincho", serif;
+  --font-brush: "Yuji Syuku", "Noto Serif JP", serif;
+  --font-hand: "Rock Salt", "Comic Sans MS", cursive;
+
+  --max: 1200px;
+  --header-h: 72px;
+  color-scheme: dark;
+}
+
+/* JavaScript sets data-theme="light" on <html> */
+:root[data-theme="light"] {
+  --bg: #f2f0ea;
+  --fg: #0b0b0b;
+  --fg-rgb: 11, 11, 11;
+  --bg-rgb: 242, 240, 234;
+  --ph: #d8d4cb;
+  --accent-text: #b8000f;    /* darker red for text on light paper */
+  color-scheme: light;
+}
+
+
+/* ============ 2. BASE ============ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  scroll-padding-top: calc(var(--header-h) + 10px); /* headings never hide under the header */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-x: hidden; /* no sideways scrolling from decorations */
+}
+
+ul { list-style: none; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 10px 16px;
+}
+
+.skip-link:focus { top: 10px; }
+
+/* Decorations that poke out past the edges are clipped here, so the page
+   can never scroll sideways ("clip" does not create a scroll box) */
+.content { overflow-x: clip; }
+
+/* Content is hidden until the JSON has loaded */
+body.is-loading .content,
+body.is-error .content { display: none; }
+
+
+/* ============ 3. SHARED PARTS ============ */
+
+.section {
+  position: relative;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 90px 40px;
+}
+
+/* Small red Japanese label */
+.jp-label {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: var(--accent-text);
+}
+
+.dot { color: var(--accent-text); }
+
+.red-x {
+  font-family: var(--font-hand);
+  color: var(--accent-text);
+  display: inline-block;
+  transform: rotate(-8deg);
+}
+
+.red-x.small { font-size: 11px; margin-left: 8px; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  border: 1.5px solid transparent;
+  transition: transform 0.15s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-red {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+
+.pill {
+  text-decoration: none;
+  border: 1.5px solid var(--fg);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+/* Photo boxes: JavaScript puts an <img> inside. Missing image = labelled box. */
+.photo {
+  position: relative;
+  background: var(--ph);
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo.is-missing::after {
+  content: "[ " attr(data-placeholder) " ]";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(var(--fg-rgb), 0.6);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ============ 4. HEADER + MOBILE MENU ============ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 56px;
+  background: var(--bg);
+  border-bottom: 1px solid rgba(var(--fg-rgb), 0.15);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.nav-list {
+  display: flex;
+  gap: 26px;
+}
+
+.nav-link {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover { color: var(--accent-text); }
+
+/* Current section (JavaScript adds .is-active) */
+.nav-link.is-active { border-bottom-color: var(--accent); }
+
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--fg);
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* Dark mode shows the sun (switch to light); light mode shows the moon */
+.icon-moon { display: none; }
+:root[data-theme="light"] .icon-sun { display: none; }
+:root[data-theme="light"] .icon-moon { display: block; }
+
+/* Hamburger: hidden on desktop */
+.menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--fg);
+  background: transparent;
+  place-items: center;
+}
+
+/* Three lines drawn with one span and two shadows */
+.menu-lines,
+.menu-lines::before,
+.menu-lines::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.menu-lines { position: relative; }
+.menu-lines::before, .menu-lines::after { content: ""; position: absolute; left: 0; }
+.menu-lines::before { top: -6px; }
+.menu-lines::after { top: 6px; }
+
+/* Open state: lines turn into an ✕ */
+.menu-btn[aria-expanded="true"] .menu-lines { background: transparent; }
+.menu-btn[aria-expanded="true"] .menu-lines::before { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-lines::after { transform: translateY(-6px) rotate(-45deg); }
+
+
+/* ============ 5. LOADING / ERROR ============ */
+
+.status {
+  max-width: 520px;
+  margin: 120px auto;
+  padding: 20px 24px;
+  border: 1.5px solid var(--fg);
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.status.is-error {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+
+/* ============ 6. HOME ============ */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+    min-height: 820px;
+      max-width: var(--max);
+      /* same width as the other sections */
+      margin: 0 auto;
+      padding: 60px 40px 140px;
+      overflow-x: visible;
+      /* crosshair lines can run to the screen edges */
+      overflow-y: clip;
+    }
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* "— PORTFOLIO —" */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  letter-spacing: 7px;
+}
+
+.kicker span {
+  width: 50px;
+  height: 2px;
+  background: var(--fg);
+}
+
+.fine-print {
+  max-width: 360px;
+  font-size: 10px;
+  line-height: 1.65;
+  color: rgba(var(--fg-rgb), 0.75);
+}
+
+.jp-line {
+  font-family: var(--font-jp);
+  font-size: 12px;
+  letter-spacing: 6px;
+  color: var(--accent-text);
+}
+
+/* Giant nickname */
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(120px, 21vw, 320px);
+  line-height: 0.82;
+  letter-spacing: -3px;
+  margin: 10px 0 0.14em;   /* room for the bracket tails */
+  white-space: nowrap;   /* one line; script.js shrinks it if it is too wide */
+}
+
+.hero-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.hero-role .red-x { font-size: 28px; letter-spacing: 0; }
+
+.hero-motto {
+  max-width: 460px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.hero-text .btn { align-self: flex-start; margin-top: 8px; }
+
+/* Right side: sun + portrait */
+.hero-visual {
+  position: relative;
+  height: 640px;
+  display: grid;
+  place-items: center;
+}
+
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: clamp(260px, 29vw, 420px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Thin crosshair lines through the sun's centre (clipped by the hero) */
+.cross {
+  position: absolute;
+  background: rgba(var(--fg-rgb), 0.3);
+}
+
+.cross-h { left: -200vw; right: -200vw; top: 50%; height: 1px; }
+.cross-v { top: -100vh; bottom: -100vh; left: 50%; width: 1px; }
+
+/* Outer ring */
+.sun-ring {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--fg-rgb), 0.35);
+}
+
+/* Red line from the sun's centre back down to the nickname */
+.sun-line {
+  position: absolute;
+  right: 50%;
+  top: 50%;
+  width: min(44vw, 640px);
+  height: 2px;
+  background: var(--accent);
+  transform-origin: right center;
+  transform: rotate(-11deg);
+}
+
+.sun-line::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: -8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+
+/* Portrait as a sticker: thick outline + thin dark gap + second outline */
+.sticker {
+  position: relative;
+  z-index: 1;
+  width: clamp(200px, 20vw, 300px);
+  aspect-ratio: 300 / 500;
+  border: 10px solid var(--fg);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--fg);
+  transform: rotate(4deg);
+}
+
+.hero-kanji {
+  position: absolute;
+  right: -20px;
+  top: 0;
+  font-family: var(--font-brush);
+  font-size: clamp(70px, 7.5vw, 110px);
+  line-height: 0.95;
+  writing-mode: vertical-rl;
+}
+
+.hero-vert {
+  position: absolute;
+  left: 4%;
+  bottom: 0;
+  font-family: var(--font-jp);
+  font-size: 11px;
+  letter-spacing: 5px;
+  writing-mode: vertical-rl;
+  color: rgba(var(--fg-rgb), 0.7);
+}
+
+/* Giant outlined katakana bleeding off the bottom */
+.hero-outline {
+  position: absolute;
+  left: 40px;
+  bottom: -40px;
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: clamp(70px, 10.5vw, 150px);
+  line-height: 1;
+  letter-spacing: 20px;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(var(--fg-rgb), 0.22);
+  pointer-events: none;
+}
+
+.scroll-hint {
+  position: absolute;
+  right: 56px;
+  bottom: 40px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(var(--fg-rgb), 0.7);
+}
+
+
+/* ============ 7. ABOUT ============ */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 60px;
+  align-items: center;
+  padding-top: 130px;
+}
+
+/* Collage: every part is placed in % of this box, so it scales.
+   cqi = 1% of the box's width (used for font sizes). */
+.collage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 560 / 640;
+  container-type: inline-size;
+}
+
+.scrawl {
+  position: absolute;
+  left: 12%;
+  top: 0;
+  font-family: var(--font-hand);
+  font-size: 5.4cqi;
+  transform: rotate(-6deg);
+}
+
+.xx {
+  position: absolute;
+  left: 3%;
+  top: 7%;
+  font-family: var(--font-hand);
+  font-size: 7cqi;
+  color: var(--accent-text);
+  transform: rotate(-14deg);
+}
+
+.badge {
+  position: absolute;
+  left: 0;
+  top: 23%;
+  width: 37%;
+}
+
+.badge-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 21px;
+  letter-spacing: 5px;
+  fill: var(--fg);
+}
+
+.badge-mark {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+
+/* Polaroid stays paper-white in both themes */
+.polaroid {
+  position: absolute;
+  left: 27%;
+  top: 14%;
+  width: 59%;
+  background: #fbf9f4;
+  padding: 3cqi 3cqi 13cqi;
+  transform: rotate(-6deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.polaroid-photo {
+  aspect-ratio: 298 / 360;
+  background: #2a2a2a;
+}
+
+.polaroid-id {
+  position: absolute;
+  left: 4cqi;
+  bottom: 3.5cqi;
+  font-family: var(--font-hand);
+  font-size: 3.2cqi;
+  color: #0b0b0b;
+}
+
+.polaroid-jp {
+  position: absolute;
+  right: 4cqi;
+  bottom: 3.5cqi;
+  font-family: var(--font-brush);
+  font-size: 4cqi;
+  color: #c40f19;
+}
+
+.scribble {
+  position: absolute;
+  left: 75%;
+  top: 52%;
+  width: 27%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.burst {
+  position: absolute;
+  left: 77%;
+  top: 11%;
+  width: 19%;
+  aspect-ratio: 1;
+  background: var(--fg);
+  clip-path: polygon(50% 0, 60% 35%, 100% 22%, 70% 50%, 96% 82%, 58% 66%, 50% 100%, 40% 66%, 4% 82%, 30% 50%, 0 22%, 40% 35%);
+}
+
+.about-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.vert-jp {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-family: var(--font-jp);
+  font-size: 14px;
+  letter-spacing: 8px;
+  writing-mode: vertical-rl;
+  color: var(--accent-text);
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(90px, 10vw, 150px);
+  line-height: 0.85;
+  letter-spacing: -2px;
+}
+
+/* Paragraphs step to the right, like the polaroid layout */
+.step-2 {
+  margin-left: 32px;
+}
+
+/* Goals get their own full-width block under a thin rule */
+.step-3 {
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(var(--fg-rgb), 0.18);
+}
+
+.lead-in {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--accent-text);
+}
+
+.goals {
+  margin-top: 10px;
+}
+
+.goal {
+  display: flex;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(var(--fg-rgb), 0.18);
+}
+
+.goal:last-child {
+  border-bottom: none;
+}
+
+/* ✕ for done, ○ for not yet */
+.goal-mark { flex: none; color: rgba(var(--fg-rgb), 0.5); }
+.goal.is-done .goal-mark { color: var(--accent-text); }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  border: 1.5px solid var(--fg);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 11px;
+}
+
+/* Every second chip is filled red; all are slightly tilted, like stickers */
+.chip:nth-child(odd) { transform: rotate(-2deg); }
+.chip:nth-child(even) {
+  transform: rotate(2deg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+
+/* ============ 8. SKILLS ============ */
+
+.skills {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 40px;
+}
+
+.skills-kanji {
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  font-family: var(--font-brush);
+  font-size: 420px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(var(--fg-rgb), 0.14);
+  pointer-events: none;
+}
+
+/* Vertical red heading, reading bottom to top */
+.skills-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 190px;
+  line-height: 0.8;
+  color: var(--accent);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.skills-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.skills-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.skills-note {
+  max-width: 600px;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: rgba(var(--fg-rgb), 0.75);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 36px;
+}
+
+.skill-tag {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--accent-text);
+}
+
+.skill-cat {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1;
+  margin: 4px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--accent);
+}
+
+.skill {
+  padding: 10px 0 12px;
+  border-bottom: 1px solid rgba(var(--fg-rgb), 0.2);
+}
+
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.skill-level {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.skill-level small { font-size: 16px; color: var(--accent-text); }
+
+/* 10 slanted segments; "on" ones are red */
+.meter {
+  display: flex;
+  gap: 3px;
+  margin-top: 6px;
+}
+
+.seg {
+  flex: 1;
+  height: 6px;
+  background: rgba(var(--fg-rgb), 0.15);
+  transform: skewX(-20deg);
+}
+
+.seg.on { background: var(--accent); }
+
+
+/* ============ 9. WORK ============ */
+
+.work-ghost {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(110px, 16vw, 230px);
+  line-height: 0.8;
+  letter-spacing: -2px;
+  opacity: 0.12;
+}
+
+.work-title {
+  margin: -70px 0 50px 8px;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 40px);
+  color: var(--accent-text);
+  transform: rotate(-3deg);
+  transform-origin: left;
+}
+
+.work-kanji {
+  position: absolute;
+  right: 40px;
+  top: 100px;
+  font-family: var(--font-brush);
+  font-size: 64px;
+  writing-mode: vertical-rl;
+}
+
+/* Collage grid: 1st card = big centre, 2nd = left tilted, 3rd = right lower.
+   The pattern repeats for every 3 projects, so new projects just fit in. */
+.works-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr) minmax(0, 0.85fr);
+  grid-auto-flow: dense;
+  gap: 50px 40px;
+  align-items: start;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.work-card:nth-child(3n + 1) { grid-column: 2; }
+.work-card:nth-child(3n + 2) { grid-column: 1; margin-top: 40px; }
+.work-card:nth-child(3n + 3) { grid-column: 3; margin-top: 200px; }
+
+.work-img {
+  aspect-ratio: 4 / 5;
+  border: 6px solid var(--fg);
+  margin-bottom: 10px;
+}
+
+.work-card:nth-child(3n + 1) .work-img { aspect-ratio: 16 / 10; border: 3px solid var(--accent); }
+.work-card:nth-child(3n + 2) .work-img { transform: rotate(-4deg); }
+.work-card:nth-child(3n + 3) .work-img { aspect-ratio: 1; transform: rotate(5deg); }
+
+.work-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.work-card:nth-child(3n + 1) .work-name { font-size: 46px; }
+
+.work-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(var(--fg-rgb), 0.8);
+}
+
+.work-tech {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: rgba(var(--fg-rgb), 0.7);
+}
+
+.work-link {
+  align-self: flex-start;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--accent);
+  padding-bottom: 2px;
+}
+
+.work-link:hover { color: var(--accent-text); }
+
+
+/* ============ 10. EDUCATION ============ */
+
+.record-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.record-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(64px, 8vw, 110px);
+  line-height: 0.85;
+}
+
+.record-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 26px;
+}
+
+.record-head .jp-label { margin-bottom: 4px; }
+
+.record-list { border-top: 1px solid rgba(var(--fg-rgb), 0.3); }
+
+.record {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 34px 0;
+  border-bottom: 1px solid rgba(var(--fg-rgb), 0.3);
+}
+
+/* Past: outlined year. Current: solid red year (JavaScript adds .is-current). */
+.record-year {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 160px;
+  line-height: 0.8;
+  letter-spacing: -2px;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+}
+
+.record.is-current .record-year {
+  color: var(--accent);
+  -webkit-text-stroke: 0;
+}
+
+.record-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(var(--fg-rgb), 0.7);
+}
+
+.now-tag {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 3px 9px;
+  letter-spacing: 2px;
+}
+
+.record-school {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 0.95;
+  margin-top: 6px;
+}
+
+.record-program {
+  margin: 8px 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.record-desc {
+  max-width: 520px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(var(--fg-rgb), 0.8);
+}
+
+
+/* ============ 11. CONTACT ============ */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 70px;
+  align-items: end;
+  padding-top: 120px;
+  padding-bottom: 110px;
+}
+
+/* Half-hidden red sun at the right edge */
+.contact-sun {
+  position: absolute;
+  right: -260px;
+  top: 40px;
+  width: 420px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.contact-text { position: relative; }
+.contact-text .jp-label { margin-bottom: 14px; }
+
+.contact-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(72px, 9vw, 128px);
+  line-height: 0.85;
+  letter-spacing: -1px;
+}
+
+.contact-message {
+  max-width: 440px;
+  margin-top: 24px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.contact-panel {
+  position: relative;
+  background: var(--bg);
+  border: 1.5px solid var(--fg);
+  padding: 8px 26px 22px;
+}
+
+.contact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(var(--fg-rgb), 0.25);
+  text-decoration: none;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.contact-row:hover { color: var(--accent-text); }
+
+.row-label {
+  margin-right: auto;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(var(--fg-rgb), 0.6);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+
+
+/* ============ 12. FOOTER + BACK TO TOP ============ */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 20px;
+  padding: 22px 56px;
+  border-top: 1px solid rgba(var(--fg-rgb), 0.25);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(var(--fg-rgb), 0.75);
+}
+
+.footer-nick {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--fg);
+}
+
+/* Floating button: hidden until JavaScript adds .is-visible */
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  opacity: 0;
+  visibility: hidden;   /* also removes it from the Tab order */
+  transform: translateY(10px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+body.is-loading .to-top,
+body.is-error .to-top { display: none; }
+
+
+/* ============ 13. TABLET (max 1099px) ============ */
+
+@media (max-width: 1099px) {
+  .site-header { padding: 0 28px; }
+
+  /* Mobile menu: the nav becomes a drop-down panel */
+  .menu-btn { display: grid; }
+
+  .site-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--header-h);
+    background: var(--bg);
+    border-bottom: 1px solid rgba(var(--fg-rgb), 0.25);
+    display: none;
+  }
+
+  .site-nav.is-open { display: block; }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 28px 20px;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 14px 0;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(var(--fg-rgb), 0.12);
+  }
+
+  .nav-link.is-active { color: var(--accent-text); border-bottom-color: rgba(var(--fg-rgb), 0.12); }
+
+  /* Home: text on top, sun + portrait below */
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 40px 28px 130px;
+    min-height: 0;
+  }
+
+  .hero-visual { height: 560px; }
+  .sun-line { display: none; }
+
+  .about { grid-template-columns: 1fr; gap: 40px; }
+  .collage { margin: 0 auto; }
+
+  .skills { grid-template-columns: 1fr; }
+  .skills-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: clamp(80px, 14vw, 150px);
+  }
+
+  .record { grid-template-columns: 220px minmax(0, 1fr); }
+  .record-year { font-size: 110px; }
+
+  .contact { grid-template-columns: 1fr; gap: 40px; }
+}
+
+
+/* ============ 14. PHONE (max 640px) ============ */
+
+@media (max-width: 640px) {
+  .section { padding: 64px 20px; }
+  .site-header { padding: 0 20px; }
+  .hero { padding: 32px 20px 110px; }
+
+  .hero-name { font-size: clamp(90px, 30vw, 150px); }
+  .hero-motto { font-size: 22px; }
+  .hero-visual { height: 440px; }
+  .hero-kanji { right: -6px; }
+  .hero-vert { display: none; }
+  .scroll-hint { right: 20px; }
+
+  .step-2, .step-3 { margin-left: 0; }
+  .about-title { font-size: 80px; }
+  .vert-jp { display: none; }
+
+  .skills-head { flex-direction: column; gap: 10px; }
+  .skills-kanji { font-size: 240px; }
+
+  /* Work: one column, no tilts */
+  .work-title { margin-top: -40px; }
+  .work-kanji { display: none; }
+  .works-grid { grid-template-columns: 1fr; }
+  .work-card:nth-child(n) { grid-column: auto; margin-top: 0; }
+  .work-card:nth-child(n) .work-img { transform: none; }
+
+  .record { grid-template-columns: 1fr; gap: 12px; }
+  .record-year { font-size: 80px; }
+  .record-school { font-size: 34px; }
+
+  .contact-sun { width: 260px; right: -170px; }
+  .contact-message { font-size: 22px; }
+
+  .site-footer { padding: 20px; }
+  .to-top { right: 16px; bottom: 16px; }
+}
+
+
+/* ============ 15. REDUCED MOTION ============ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Center the nav links on desktop; theme button stays on the right */
+@media (min-width: 1100px) {
+  .site-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .theme-btn {
+    margin-left: auto;
+  }
+}
+
+/* On phones, keep the menu + theme buttons on the right if the nickname is removed */
+.menu-btn:first-child {
+  margin-left: auto;
+}
+
+/* Hero photo: black-and-white ink look */
+.sticker img {
+  filter: grayscale(1) contrast(1.35) brightness(0.9);
+  object-position: 55% center;
+  /* keeps you in the middle of the tall frame */
+}
