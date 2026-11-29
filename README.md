@@ -1,4 +1,4 @@
-# [Nickname]'s Portfolio — JSON-Driven Portfolio Website
+# JSON-Driven Portfolio Website
 
 ## Author
 
@@ -6,11 +6,11 @@ Stu Brycir RH Monding
 
 ## Repository
 
-[https://github.com/khramnayree/Monding_StuBrycirRH_CSFV-]
+[https://github.com/khramnayree/Monding_StuBrycirRH_CSFV1]
 
 ## Live Site
 
-[https://khramnayree.github.io/Monding_StuBrycirRH_CSFV-/]
+[https://khramnayree.github.io/Monding_StuBrycirRH_CSFV1]
 
 ## Description
 
