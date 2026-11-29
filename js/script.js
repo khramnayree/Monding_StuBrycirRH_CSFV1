@@ -1,24 +1,7 @@
-/* =====================================================================
-   Portfolio – script.js
-
-   PART A – load data/portfolio.json and build the page from it
-     JSON → fetch() → check response.ok → response.json() → render
-   PART B – interactive features (at least 4 are required)
-     1. Dark / light theme toggle (remembered with localStorage)
-     2. Mobile menu
-     3. Active navigation while scrolling
-     4. Back to top (floating button + footer link)
-   ===================================================================== */
-
 "use strict";
 
-const DATA_URL = "data/portfolio.json"; // relative path: works on GitHub Pages
+const DATA_URL = "data/portfolio.json"; 
 
-
-/* ============ HELPERS ============ */
-
-/** createEl("p", "work-desc", "Hello") → <p class="work-desc">Hello</p>
- *  textContent (not innerHTML) shows JSON text as plain text. */
 function createEl(tag, className, text) {
   const element = document.createElement(tag);
   if (className) {
@@ -42,7 +25,6 @@ function makeExternal(link, url) {
   }
 }
 
-/** Put an image in a photo box. If it fails, show the labelled box instead. */
 function fillPhoto(box, src, alt) {
   box.textContent = "";
   if (!src) {
@@ -59,17 +41,10 @@ function fillPhoto(box, src, alt) {
   box.appendChild(img);
 }
 
-// Japanese numerals for the skill tags (PARAM / 壱, 弐, 参 ...)
+// aesthetic texts
 const JP_NUMBERS = ["壱", "弐", "参", "肆", "伍", "陸", "漆", "捌", "玖", "拾"];
 
-
-/* =====================================================================
-   PART A – RENDERING
-   ===================================================================== */
-
 function renderPersonalInfo(info) {
-  // Every element with data-field="x" gets personalInfo.x
-  // (the nickname appears in the header, hero and footer)
   document.querySelectorAll("[data-field]").forEach(function (element) {
     const value = info[element.dataset.field];
     element.textContent = value === undefined ? "" : value;
@@ -77,14 +52,12 @@ function renderPersonalInfo(info) {
 
   document.title = info.nickname + " — Portfolio";
 
-  // Photos: data-image="portrait" gets personalInfo.images.portrait, etc.
   const images = info.images || {};
   document.querySelectorAll("[data-image]").forEach(function (box) {
     const image = images[box.dataset.image] || {};
     fillPhoto(box, image.src, image.alt);
   });
-
-  // Call-to-action button
+// CTA
   const cta = info.cta || { text: "view my work", link: "#work" };
   document.getElementById("hero-cta-text").textContent = cta.text;
   document.getElementById("hero-cta").href = cta.link;
@@ -129,14 +102,12 @@ function renderSkills(note, categories) {
   const grid = document.getElementById("skills-list");
   grid.textContent = "";
 
-  // One column per category...
   categories.forEach(function (category, index) {
     const group = createEl("article", "skill-group");
     const jp = JP_NUMBERS[index] || String(index + 1);
     group.appendChild(createEl("p", "skill-tag", "PARAM / " + jp));
     group.appendChild(createEl("h3", "skill-cat", category.category));
 
-    // ...one row per skill
     category.items.forEach(function (skill) {
       const level = Math.min(100, Math.max(0, Number(skill.level) || 0));
 
@@ -149,9 +120,8 @@ function renderSkills(note, categories) {
       top.appendChild(number);
       row.appendChild(top);
 
-      // 10 segments; one lights up per 10%
       const meter = createEl("div", "meter");
-      meter.setAttribute("aria-hidden", "true"); // the % text already says it
+      meter.setAttribute("aria-hidden", "true"); 
       const litCount = Math.round(level / 10);
       for (let i = 0; i < 10; i = i + 1) {
         const seg = createEl("span", i < litCount ? "seg on" : "seg");
@@ -170,7 +140,6 @@ function renderProjects(projects) {
   const grid = document.getElementById("projects-list");
   grid.textContent = "";
 
-  // One <article> per project. CSS places them in the collage pattern.
   projects.forEach(function (project, index) {
     const card = createEl("article", "work-card");
 
@@ -198,12 +167,11 @@ function renderEducation(records) {
   list.textContent = "";
 
   records.forEach(function (record) {
-    // "Present" as the end year marks the current school (solid red year)
     const isCurrent = String(record.endYear).toLowerCase() === "present";
     const card = createEl("article", isCurrent ? "record is-current" : "record");
 
     const year = createEl("p", "record-year", String(record.startYear));
-    year.setAttribute("aria-hidden", "true"); // the full years are in the meta line
+    year.setAttribute("aria-hidden", "true"); 
     card.appendChild(year);
 
     const body = createEl("div", "record-body");
@@ -227,7 +195,6 @@ function renderContact(contact, socialLinks) {
   document.getElementById("email-link").href = "mailto:" + contact.email;
   document.getElementById("mail-cta").href = "mailto:" + contact.email;
 
-  // Social rows go after the email row. Remove old ones first.
   const list = document.getElementById("contact-list");
   list.querySelectorAll(".social-item").forEach(function (old) {
     old.remove();
@@ -257,8 +224,6 @@ function renderPortfolio(data) {
   document.getElementById("year").textContent = new Date().getFullYear();
 }
 
-
-/* ============ LOADING AND ERROR STATES ============ */
 
 function showLoaded() {
   document.getElementById("status").hidden = true;
@@ -292,11 +257,9 @@ async function loadPortfolio() {
 }
 
 
-/* =====================================================================
-   PART B – FEATURES
-   ===================================================================== */
+// FEATURES
 
-/* ---------- 1. Theme toggle ---------- */
+// Theme toggle 
 
 const THEME_KEY = "portfolio-theme";
 
@@ -316,7 +279,7 @@ function setupThemeToggle() {
   try {
     saved = localStorage.getItem(THEME_KEY);
   } catch (error) {
-    // storage blocked (e.g. private mode): just use dark
+    
   }
   applyTheme(saved === "light" ? "light" : "dark");
 
@@ -326,12 +289,12 @@ function setupThemeToggle() {
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch (error) {
-      // not saved, still switched
+      
     }
   });
 }
 
-/* ---------- 2. Mobile menu ---------- */
+// 2. Mobile menu 
 
 function setupMobileMenu() {
   const button = document.getElementById("menu-btn");
@@ -347,7 +310,6 @@ function setupMobileMenu() {
     setOpen(button.getAttribute("aria-expanded") !== "true");
   });
 
-  // Close after choosing a section, or with the Escape key
   nav.querySelectorAll("a").forEach(function (link) {
     link.addEventListener("click", function () {
       setOpen(false);
@@ -361,7 +323,7 @@ function setupMobileMenu() {
   });
 }
 
-/* ---------- 3. Active navigation ---------- */
+//3. Active navigation 
 
 function setupActiveNav() {
   const links = document.querySelectorAll(".nav-link");
@@ -383,7 +345,6 @@ function setupActiveNav() {
     return;
   }
 
-  // A section is "current" when it crosses a thin band 40% down the screen
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
@@ -397,7 +358,7 @@ function setupActiveNav() {
   });
 }
 
-/* ---------- 4. Back to top ---------- */
+// 4. Back to top
 
 function setupBackToTop() {
   const button = document.getElementById("to-top");
@@ -435,10 +396,7 @@ function setupBackToTop() {
   observer.observe(footer);
 }
 
-/** Features that need the rendered content */
-/* ---------- Keep the big hero name on one line ----------
-   Starts from the CSS size, then shrinks the font until the name
-   fits its column. Runs again when the window is resized. */
+
 function fitHeroName() {
   const name = document.getElementById("hero-name");
   if (!name) return;
@@ -458,9 +416,6 @@ function setupAfterLoad() {
 }
 
 
-/* ============ START ============ */
-
-// The script uses "defer", so the HTML is ready. These work even if loading fails.
 setupThemeToggle();
 setupMobileMenu();
 setupBackToTop();

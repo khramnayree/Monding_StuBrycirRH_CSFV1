@@ -1,31 +1,12 @@
-/* =====================================================================
-   Portfolio – style.css
-   Look: black / off-white / blood red, big condensed type, a red sun with
-   crosshair lines, Japanese accents, sticker-and-polaroid collage.
-
-   1. Colour tokens (dark default + light)     8.  Skills
-   2. Base                                     9.  Work
-   3. Shared parts                             10. Education
-   4. Header + mobile menu                     11. Contact
-   5. Loading / error                          12. Footer + back to top
-   6. Home                                     13. Tablet (max 1099px)
-   7. About                                    14. Phone (max 640px)
-                                               15. Reduced motion
-   ===================================================================== */
-
-
-/* ============ 1. COLOUR TOKENS ============ */
-
-/* Every colour is a variable. Light mode only changes the variables. */
 :root {
-  --bg: #0b0b0b;             /* page */
-  --fg: #f2f0ea;             /* text, lines */
-  --fg-rgb: 242, 240, 234;   /* same colour, for see-through versions */
+  --bg: #0b0b0b;             
+  --fg: #f2f0ea;            
+  --fg-rgb: 242, 240, 234;  
   --bg-rgb: 11, 11, 11;
-  --ph: #222222;             /* empty photo boxes */
-  --accent: #d4111b;         /* red fills: sun, buttons, bars */
-  --accent-text: #ff4d55;    /* red TEXT (lighter, so it is readable on black) */
-  --on-accent: #ffffff;      /* text on red */
+  --ph: #222222;            
+  --accent: #d4111b;       
+  --accent-text: #ff4d55;    
+  --on-accent: #ffffff;     
 
   --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -46,12 +27,11 @@
   --fg-rgb: 11, 11, 11;
   --bg-rgb: 242, 240, 234;
   --ph: #d8d4cb;
-  --accent-text: #b8000f;    /* darker red for text on light paper */
+  --accent-text: #b8000f;    
   color-scheme: light;
 }
 
 
-/* ============ 2. BASE ============ */
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -61,7 +41,7 @@
 
 html {
   background: var(--bg);
-  scroll-padding-top: calc(var(--header-h) + 10px); /* headings never hide under the header */
+  scroll-padding-top: calc(var(--header-h) + 10px); 
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -74,7 +54,7 @@ body {
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.7;
-  overflow-x: hidden; /* no sideways scrolling from decorations */
+  overflow-x: hidden; 
 }
 
 ul { list-style: none; }
@@ -82,7 +62,7 @@ a { color: inherit; }
 img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; }
 
-/* Visible keyboard focus everywhere */
+
 :focus-visible {
   outline: 3px solid var(--accent-text);
   outline-offset: 3px;
@@ -109,16 +89,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .skip-link:focus { top: 10px; }
 
-/* Decorations that poke out past the edges are clipped here, so the page
-   can never scroll sideways ("clip" does not create a scroll box) */
+
 .content { overflow-x: clip; }
 
-/* Content is hidden until the JSON has loaded */
+
 body.is-loading .content,
 body.is-error .content { display: none; }
 
 
-/* ============ 3. SHARED PARTS ============ */
 
 .section {
   position: relative;
@@ -127,7 +105,6 @@ body.is-error .content { display: none; }
   padding: 90px 40px;
 }
 
-/* Small red Japanese label */
 .jp-label {
   font-family: var(--font-jp);
   font-size: 13px;
@@ -146,7 +123,6 @@ body.is-error .content { display: none; }
 
 .red-x.small { font-size: 11px; margin-left: 8px; }
 
-/* Buttons */
 .btn {
   display: inline-block;
   font-family: var(--font-mono);
@@ -174,7 +150,6 @@ body.is-error .content { display: none; }
   padding: 6px 14px;
 }
 
-/* Photo boxes: JavaScript puts an <img> inside. Missing image = labelled box. */
 .photo {
   position: relative;
   background: var(--ph);
@@ -210,8 +185,6 @@ body.is-error .content { display: none; }
   stroke-linejoin: round;
 }
 
-
-/* ============ 4. HEADER + MOBILE MENU ============ */
 
 .site-header {
   position: sticky;
@@ -251,7 +224,6 @@ body.is-error .content { display: none; }
 
 .nav-link:hover { color: var(--accent-text); }
 
-/* Current section (JavaScript adds .is-active) */
 .nav-link.is-active { border-bottom-color: var(--accent); }
 
 .theme-btn {
@@ -265,12 +237,10 @@ body.is-error .content { display: none; }
   background: transparent;
 }
 
-/* Dark mode shows the sun (switch to light); light mode shows the moon */
 .icon-moon { display: none; }
 :root[data-theme="light"] .icon-sun { display: none; }
 :root[data-theme="light"] .icon-moon { display: block; }
 
-/* Hamburger: hidden on desktop */
 .menu-btn {
   display: none;
   width: 40px;
@@ -280,7 +250,6 @@ body.is-error .content { display: none; }
   place-items: center;
 }
 
-/* Three lines drawn with one span and two shadows */
 .menu-lines,
 .menu-lines::before,
 .menu-lines::after {
@@ -296,13 +265,10 @@ body.is-error .content { display: none; }
 .menu-lines::before { top: -6px; }
 .menu-lines::after { top: 6px; }
 
-/* Open state: lines turn into an ✕ */
 .menu-btn[aria-expanded="true"] .menu-lines { background: transparent; }
 .menu-btn[aria-expanded="true"] .menu-lines::before { transform: translateY(6px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] .menu-lines::after { transform: translateY(-6px) rotate(-45deg); }
 
-
-/* ============ 5. LOADING / ERROR ============ */
 
 .status {
   max-width: 520px;
@@ -319,8 +285,6 @@ body.is-error .content { display: none; }
 }
 
 
-/* ============ 6. HOME ============ */
-
 .hero {
   position: relative;
   display: grid;
@@ -329,11 +293,9 @@ body.is-error .content { display: none; }
   gap: 20px;
     min-height: 820px;
       max-width: var(--max);
-      /* same width as the other sections */
       margin: 0 auto;
       padding: 60px 40px 140px;
       overflow-x: visible;
-      /* crosshair lines can run to the screen edges */
       overflow-y: clip;
     }
 
@@ -345,7 +307,6 @@ body.is-error .content { display: none; }
   gap: 14px;
 }
 
-/* "— PORTFOLIO —" */
 .kicker {
   display: flex;
   align-items: center;
@@ -374,15 +335,14 @@ body.is-error .content { display: none; }
   color: var(--accent-text);
 }
 
-/* Giant nickname */
 .hero-name {
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(120px, 21vw, 320px);
   line-height: 0.82;
   letter-spacing: -3px;
-  margin: 10px 0 0.14em;   /* room for the bracket tails */
-  white-space: nowrap;   /* one line; script.js shrinks it if it is too wide */
+  margin: 10px 0 0.14em;   
+  white-space: nowrap;  
 }
 
 .hero-role {
@@ -407,7 +367,6 @@ body.is-error .content { display: none; }
 
 .hero-text .btn { align-self: flex-start; margin-top: 8px; }
 
-/* Right side: sun + portrait */
 .hero-visual {
   position: relative;
   height: 640px;
@@ -426,7 +385,6 @@ body.is-error .content { display: none; }
   background: var(--accent);
 }
 
-/* Thin crosshair lines through the sun's centre (clipped by the hero) */
 .cross {
   position: absolute;
   background: rgba(var(--fg-rgb), 0.3);
@@ -435,7 +393,6 @@ body.is-error .content { display: none; }
 .cross-h { left: -200vw; right: -200vw; top: 50%; height: 1px; }
 .cross-v { top: -100vh; bottom: -100vh; left: 50%; width: 1px; }
 
-/* Outer ring */
 .sun-ring {
   position: absolute;
   inset: -12%;
@@ -443,7 +400,6 @@ body.is-error .content { display: none; }
   border: 1px solid rgba(var(--fg-rgb), 0.35);
 }
 
-/* Red line from the sun's centre back down to the nickname */
 .sun-line {
   position: absolute;
   right: 50%;
@@ -466,7 +422,6 @@ body.is-error .content { display: none; }
   border: 2px solid var(--accent);
 }
 
-/* Portrait as a sticker: thick outline + thin dark gap + second outline */
 .sticker {
   position: relative;
   z-index: 1;
@@ -498,7 +453,6 @@ body.is-error .content { display: none; }
   color: rgba(var(--fg-rgb), 0.7);
 }
 
-/* Giant outlined katakana bleeding off the bottom */
 .hero-outline {
   position: absolute;
   left: 40px;
@@ -524,7 +478,7 @@ body.is-error .content { display: none; }
 }
 
 
-/* ============ 7. ABOUT ============ */
+/* ABOUT */
 
 .about {
   display: grid;
@@ -534,8 +488,6 @@ body.is-error .content { display: none; }
   padding-top: 130px;
 }
 
-/* Collage: every part is placed in % of this box, so it scales.
-   cqi = 1% of the box's width (used for font sizes). */
 .collage {
   position: relative;
   width: 100%;
@@ -584,7 +536,6 @@ body.is-error .content { display: none; }
   stroke-width: 5;
 }
 
-/* Polaroid stays paper-white in both themes */
 .polaroid {
   position: absolute;
   left: 27%;
@@ -666,12 +617,10 @@ body.is-error .content { display: none; }
   letter-spacing: -2px;
 }
 
-/* Paragraphs step to the right, like the polaroid layout */
 .step-2 {
   margin-left: 32px;
 }
 
-/* Goals get their own full-width block under a thin rule */
 .step-3 {
   margin-top: 6px;
   padding-top: 18px;
@@ -701,7 +650,6 @@ body.is-error .content { display: none; }
   border-bottom: none;
 }
 
-/* ✕ for done, ○ for not yet */
 .goal-mark { flex: none; color: rgba(var(--fg-rgb), 0.5); }
 .goal.is-done .goal-mark { color: var(--accent-text); }
 
@@ -718,7 +666,6 @@ body.is-error .content { display: none; }
   font-size: 11px;
 }
 
-/* Every second chip is filled red; all are slightly tilted, like stickers */
 .chip:nth-child(odd) { transform: rotate(-2deg); }
 .chip:nth-child(even) {
   transform: rotate(2deg);
@@ -728,7 +675,7 @@ body.is-error .content { display: none; }
 }
 
 
-/* ============ 8. SKILLS ============ */
+/* SKILLS */
 
 .skills {
   display: grid;
@@ -748,7 +695,6 @@ body.is-error .content { display: none; }
   pointer-events: none;
 }
 
-/* Vertical red heading, reading bottom to top */
 .skills-title {
   font-family: var(--font-display);
   font-weight: 900;
@@ -823,7 +769,6 @@ body.is-error .content { display: none; }
 
 .skill-level small { font-size: 16px; color: var(--accent-text); }
 
-/* 10 slanted segments; "on" ones are red */
 .meter {
   display: flex;
   gap: 3px;
@@ -840,7 +785,7 @@ body.is-error .content { display: none; }
 .seg.on { background: var(--accent); }
 
 
-/* ============ 9. WORK ============ */
+/* WORK */
 
 .work-ghost {
   font-family: var(--font-display);
@@ -870,8 +815,7 @@ body.is-error .content { display: none; }
   writing-mode: vertical-rl;
 }
 
-/* Collage grid: 1st card = big centre, 2nd = left tilted, 3rd = right lower.
-   The pattern repeats for every 3 projects, so new projects just fit in. */
+
 .works-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr) minmax(0, 0.85fr);
@@ -933,7 +877,7 @@ body.is-error .content { display: none; }
 .work-link:hover { color: var(--accent-text); }
 
 
-/* ============ 10. EDUCATION ============ */
+/* 10. EDUCATION  */
 
 .record-head {
   display: flex;
@@ -969,7 +913,6 @@ body.is-error .content { display: none; }
   border-bottom: 1px solid rgba(var(--fg-rgb), 0.3);
 }
 
-/* Past: outlined year. Current: solid red year (JavaScript adds .is-current). */
 .record-year {
   font-family: var(--font-display);
   font-weight: 900;
@@ -1025,7 +968,7 @@ body.is-error .content { display: none; }
 }
 
 
-/* ============ 11. CONTACT ============ */
+/* CONTACT  */
 
 .contact {
   display: grid;
@@ -1036,7 +979,6 @@ body.is-error .content { display: none; }
   padding-bottom: 110px;
 }
 
-/* Half-hidden red sun at the right edge */
 .contact-sun {
   position: absolute;
   right: -260px;
@@ -1104,7 +1046,7 @@ body.is-error .content { display: none; }
 
 
 
-/* ============ 12. FOOTER + BACK TO TOP ============ */
+/*  FOOTER + BACK TO TOP */
 
 .site-footer {
   display: flex;
@@ -1127,7 +1069,6 @@ body.is-error .content { display: none; }
   color: var(--fg);
 }
 
-/* Floating button: hidden until JavaScript adds .is-visible */
 .to-top {
   position: fixed;
   right: 24px;
@@ -1142,7 +1083,7 @@ body.is-error .content { display: none; }
   background: var(--accent);
   color: var(--on-accent);
   opacity: 0;
-  visibility: hidden;   /* also removes it from the Tab order */
+  visibility: hidden;  
   transform: translateY(10px);
   transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
 }
@@ -1157,12 +1098,11 @@ body.is-loading .to-top,
 body.is-error .to-top { display: none; }
 
 
-/* ============ 13. TABLET (max 1099px) ============ */
+/* TABLET (max 1099px) */
 
 @media (max-width: 1099px) {
   .site-header { padding: 0 28px; }
 
-  /* Mobile menu: the nav becomes a drop-down panel */
   .menu-btn { display: grid; }
 
   .site-nav {
@@ -1192,7 +1132,6 @@ body.is-error .to-top { display: none; }
 
   .nav-link.is-active { color: var(--accent-text); border-bottom-color: rgba(var(--fg-rgb), 0.12); }
 
-  /* Home: text on top, sun + portrait below */
   .hero {
     grid-template-columns: 1fr;
     padding: 40px 28px 130px;
@@ -1219,7 +1158,7 @@ body.is-error .to-top { display: none; }
 }
 
 
-/* ============ 14. PHONE (max 640px) ============ */
+/*  PHONE (max 640px) */
 
 @media (max-width: 640px) {
   .section { padding: 64px 20px; }
@@ -1240,7 +1179,6 @@ body.is-error .to-top { display: none; }
   .skills-head { flex-direction: column; gap: 10px; }
   .skills-kanji { font-size: 240px; }
 
-  /* Work: one column, no tilts */
   .work-title { margin-top: -40px; }
   .work-kanji { display: none; }
   .works-grid { grid-template-columns: 1fr; }
@@ -1259,7 +1197,7 @@ body.is-error .to-top { display: none; }
 }
 
 
-/* ============ 15. REDUCED MOTION ============ */
+/*  REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1268,7 +1206,7 @@ body.is-error .to-top { display: none; }
   }
 }
 
-/* Center the nav links on desktop; theme button stays on the right */
+/* Center the nav links on desktop */
 @media (min-width: 1100px) {
   .site-nav {
     position: absolute;
@@ -1281,7 +1219,6 @@ body.is-error .to-top { display: none; }
   }
 }
 
-/* On phones, keep the menu + theme buttons on the right if the nickname is removed */
 .menu-btn:first-child {
   margin-left: auto;
 }
@@ -1290,5 +1227,4 @@ body.is-error .to-top { display: none; }
 .sticker img {
   filter: grayscale(1) contrast(1.35) brightness(0.9);
   object-position: 55% center;
-  /* keeps you in the middle of the tall frame */
 }
