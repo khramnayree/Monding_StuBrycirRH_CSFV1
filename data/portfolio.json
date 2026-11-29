@@ -110,7 +110,7 @@
       "image": "images/project1.png",
       "imageAlt": "Six phone screens of the PALDO banking app in dark mode: dashboard, transaction history, send money, bills, profile settings and login.",
       "technologies": ["NestJS", "PostgreSQL", "TypeORM", "JWT"],
-      "link": "[link]"
+      "link": "https://github.com/chin-cyber06/PALDO-digital-banking-system"
     },
     {
       "title": "WGR — Where Gamers Rise",
@@ -118,7 +118,7 @@
       "image": "images/project2.png",
       "imageAlt": "Purple WGR gaming website with an illustrated gamer at her desk, the headline Where Gamers Rise, and two feature cards below.",
       "technologies": ["HTML", "CSS", "Bootstrap", "Figma"],
-      "link": "[link]"
+      "link": "https://khramnayree.github.io/activity/"
     },
     {
       "title": "Nuxt Personal Profile",
@@ -126,7 +126,7 @@
       "image": "images/project3.png",
       "imageAlt": "Homepage of a Nuxt personal profile website showing a profile photo, name, welcome message and navigation menu.",
       "technologies": ["Nuxt", "Vue", "Tailwind CSS"],
-      "link": "[GitHub repo link]"
+      "link": "https://khramnayree.github.io/nuxt-profile/"
     }
   ],
   "education": [
