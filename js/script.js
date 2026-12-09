@@ -366,7 +366,7 @@ function setupBackToTop() {
   function goToTop(event) {
     event.preventDefault();
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-    document.querySelector(".brand").focus({ preventScroll: true });
+    document.getElementById("main").focus({ preventScroll: true });
   }
 
   button.addEventListener("click", goToTop);
