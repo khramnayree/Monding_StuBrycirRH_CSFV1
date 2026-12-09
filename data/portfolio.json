@@ -110,7 +110,7 @@
       "image": "images/project1.png",
       "imageAlt": "Six phone screens of the PALDO banking app in dark mode: dashboard, transaction history, send money, bills, profile settings and login.",
       "technologies": ["NestJS", "PostgreSQL", "TypeORM", "JWT"],
-      "link": "https://github.com/chin-cyber06/PALDO-digital-banking-system"
+      "link": "https://github.com/begging4clients/paldo-backend"
     },
     {
       "title": "WGR — Where Gamers Rise",
