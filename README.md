@@ -6,11 +6,11 @@ Stu Brycir RH Monding
 
 ## Repository
 
-[https://github.com/khramnayree/Monding_StuBrycirRH_CSFV1]
+[https://github.com/khramnayree/Monding_StuBrycirRH_CSFV1](https://github.com/khramnayree/Monding_StuBrycirRH_CSFV1)
 
 ## Live Site
 
-[https://khramnayree.github.io/Monding_StuBrycirRH_CSFV1]
+[https://khramnayree.github.io/Monding_StuBrycirRH_CSFV1](https://khramnayree.github.io/Monding_StuBrycirRH_CSFV1)
 
 ## Description
 
@@ -20,7 +20,7 @@ A personal portfolio where all content (profile, interests, goals, skills, proje
 
 - HTML5 (semantic structure)
 - CSS3 (Flexbox, Grid, media queries, custom properties, container query units)
-- Vanilla JavaScript (`fetch()`, `async/await`, `try/catch`, DOM rendering, `IntersectionObserver`, Clipboard API, `localStorage`)
+- Vanilla JavaScript (`fetch()`, `async/await`, `try/catch`, DOM rendering, `IntersectionObserver`, `localStorage`)
 - JSON (static data file)
 - GitHub and GitHub Pages
 
