@@ -37,14 +37,14 @@ A personal portfolio where all content (profile, interests, goals, skills, proje
 
 **Desktop (dark mode)**
 
-![Desktop view of the portfolio in dark mode](images/screenshot-dark.png)
+![Desktop view of the portfolio in dark mode](images/screenshot-dark.png?v=2)
 
 **Desktop (light mode)**
 
-![Desktop view of the portfolio in light mode](images/screenshot-light.png)
+![Desktop view of the portfolio in dark mode](images/screenshot-light.png?v=2)
 
 
 **Mobile**
 
-![Mobile view of the portfolio](images/screenshot-mobile.png)
+![Mobile view of the portfolio](images/ss-mobile.jpg)
 
